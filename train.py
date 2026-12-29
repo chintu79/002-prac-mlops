@@ -1,8 +1,8 @@
 import pandas as pd
+from sklearn.linear_model import LogisticRegression
 from sklearn.metrics import accuracy_score, classification_report
 from sklearn.model_selection import train_test_split
 from sklearn.preprocessing import LabelEncoder, StandardScaler
-from sklearn.tree import DecisionTreeClassifier
 
 DATA_PATH = "data/iris.csv"
 
@@ -14,7 +14,12 @@ def main() -> None:
     # 2. Preprocess data
     df = df.drop_duplicates().copy()
 
-    feature_cols = ["sepal width (cm)"]  # single weak feature for a low-accuracy baseline
+    feature_cols = [
+        "sepal length (cm)",
+        "sepal width (cm)",
+        "petal length (cm)",
+        "petal width (cm)",
+    ]
     target_col = "species"
 
     X = df[feature_cols]
@@ -33,8 +38,8 @@ def main() -> None:
     X_train_scaled = scaler.fit_transform(X_train)
     X_test_scaled = scaler.transform(X_test)
 
-    # 3. Train a simple, intentionally underfit model (decision stump)
-    model = DecisionTreeClassifier(max_depth=1, random_state=42)
+    # 3. Train model (regularized Logistic Regression targeting ~85%+ accuracy)
+    model = LogisticRegression(C=0.2, random_state=42)
     model.fit(X_train_scaled, y_train)
 
     # 4. Evaluate
