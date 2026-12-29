@@ -38,8 +38,8 @@ def main() -> None:
     X_train_scaled = scaler.fit_transform(X_train)
     X_test_scaled = scaler.transform(X_test)
 
-    # 3. Train model (regularized Logistic Regression targeting ~85%+ accuracy)
-    model = LogisticRegression(C=0.2, random_state=42)
+    # 3. Train model (tuned Logistic Regression hyperparameters)
+    model = LogisticRegression(C=1.0, solver="lbfgs", max_iter=1000, random_state=42)
     model.fit(X_train_scaled, y_train)
 
     # 4. Evaluate
